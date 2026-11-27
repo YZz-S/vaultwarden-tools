@@ -1,0 +1,155 @@
+{
+  "encrypted": false,
+  "folders": [
+    {
+      "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "name": "工作"
+    },
+    {
+      "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "name": "个人"
+    }
+  ],
+  "items": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "type": 1,
+      "name": "GitHub",
+      "favorite": false,
+      "reprompt": 0,
+      "folderId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "notes": "工作账号，2FA 已开启",
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://github.com/login"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-github-old",
+        "totp": "JBSWY3DPEHPK3PXP"
+      },
+      "revisionDate": "2024-03-01T10:00:00.000Z",
+      "creationDate": "2022-05-01T09:00:00.000Z"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "type": 1,
+      "name": "GitHub",
+      "favorite": false,
+      "reprompt": 0,
+      "folderId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "notes": "工作账号，2FA 已开启",
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://github.com/login"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-github-old",
+        "totp": "JBSWY3DPEHPK3PXP"
+      },
+      "revisionDate": "2024-04-01T10:00:00.000Z",
+      "creationDate": "2022-05-01T09:00:00.000Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "type": 1,
+      "name": "Gmail",
+      "favorite": false,
+      "reprompt": 0,
+      "folderId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "notes": "个人邮箱",
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://mail.google.com"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-mail-old",
+        "totp": null
+      },
+      "revisionDate": "2024-03-01T10:00:00.000Z",
+      "creationDate": "2021-08-01T09:00:00.000Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "type": 1,
+      "name": "Netflix",
+      "favorite": true,
+      "reprompt": 0,
+      "folderId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://www.netflix.com"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-netflix",
+        "totp": null
+      },
+      "revisionDate": "2024-05-01T10:00:00.000Z",
+      "creationDate": "2023-01-01T09:00:00.000Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-555555555555",
+      "type": 2,
+      "name": "家中路由器",
+      "favorite": false,
+      "reprompt": 0,
+      "folderId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "notes": "管理地址 192.168.1.1，密码写在保险箱里",
+      "secureNote": {
+        "type": 0
+      },
+      "revisionDate": "2024-02-01T10:00:00.000Z",
+      "creationDate": "2020-06-01T09:00:00.000Z"
+    },
+    {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "type": 3,
+      "name": "Visa 白金卡",
+      "favorite": false,
+      "reprompt": 0,
+      "folderId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "card": {
+        "cardholderName": "ALICE EXAMPLE",
+        "brand": "Visa",
+        "number": "4111111111114242",
+        "expMonth": "12",
+        "expYear": "2030",
+        "code": "123"
+      },
+      "revisionDate": "2024-01-01T10:00:00.000Z",
+      "creationDate": "2019-01-01T09:00:00.000Z"
+    },
+    {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "type": 1,
+      "name": "招商银行",
+      "favorite": false,
+      "reprompt": 1,
+      "folderId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://www.cmbchina.com"
+          }
+        ],
+        "username": "alice",
+        "password": "demo-bank",
+        "totp": null
+      },
+      "revisionDate": "2024-01-15T10:00:00.000Z",
+      "creationDate": "2018-01-01T09:00:00.000Z"
+    }
+  ]
+}

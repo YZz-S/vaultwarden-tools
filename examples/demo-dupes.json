@@ -1,0 +1,102 @@
+{
+  "encrypted": false,
+  "folders": [],
+  "items": [
+    {
+      "id": "99999999-9999-4999-8999-999999999991",
+      "type": 1,
+      "name": "GitHub",
+      "favorite": false,
+      "reprompt": 0,
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://github.com"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-old",
+        "totp": null
+      },
+      "revisionDate": "2024-01-01T10:00:00.000Z",
+      "creationDate": "2022-01-01T09:00:00.000Z"
+    },
+    {
+      "id": "99999999-9999-4999-8999-999999999992",
+      "type": 1,
+      "name": "GitHub",
+      "favorite": false,
+      "reprompt": 0,
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://github.com"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-old",
+        "totp": null
+      },
+      "revisionDate": "2024-06-01T10:00:00.000Z",
+      "creationDate": "2022-01-01T09:00:00.000Z"
+    },
+    {
+      "id": "99999999-9999-4999-8999-999999999993",
+      "type": 1,
+      "name": "GitHub",
+      "favorite": false,
+      "reprompt": 0,
+      "notes": "2025 年改的新密码",
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://github.com"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-new",
+        "totp": null
+      },
+      "revisionDate": "2025-01-01T10:00:00.000Z",
+      "creationDate": "2022-01-01T09:00:00.000Z"
+    },
+    {
+      "id": "99999999-9999-4999-8999-999999999994",
+      "type": 1,
+      "name": "Gmail",
+      "favorite": false,
+      "reprompt": 0,
+      "login": {
+        "uris": [],
+        "username": "alice@example.com",
+        "password": "demo-mail",
+        "totp": null
+      },
+      "revisionDate": "2024-02-01T10:00:00.000Z",
+      "creationDate": "2021-01-01T09:00:00.000Z"
+    },
+    {
+      "id": "99999999-9999-4999-8999-999999999995",
+      "type": 1,
+      "name": "Gmail",
+      "favorite": false,
+      "reprompt": 0,
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://mail.google.com"
+          }
+        ],
+        "username": "alice@example.com",
+        "password": "demo-mail",
+        "totp": null
+      },
+      "revisionDate": "2024-03-01T10:00:00.000Z",
+      "creationDate": "2021-01-01T09:00:00.000Z"
+    }
+  ]
+}
