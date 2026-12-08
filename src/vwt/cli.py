@@ -51,7 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
         if passwords:
             target.add_argument(
                 "--password",
-                help="导出文件密码；传 '-' 从标准输入读取（不推荐直接写在命令里）",
+                help="导出文件密码；会出现在进程列表（ps）里，"
+                "建议改用 --password-file、VWT_PASSWORD 或 '-' 从标准输入读取",
             )
             target.add_argument(
                 "--password-file",
@@ -162,7 +163,8 @@ def build_parser() -> argparse.ArgumentParser:
     decrypt_parser.add_argument("--force", action="store_true", help="覆盖已存在的输出文件")
     decrypt_parser.add_argument(
         "--password",
-        help="导出文件密码；传 '-' 从标准输入读取",
+        help="导出文件密码；会出现在进程列表（ps）里，"
+        "建议改用 --password-file、VWT_PASSWORD 或 '-' 从标准输入读取",
     )
     decrypt_parser.add_argument(
         "--password-file",

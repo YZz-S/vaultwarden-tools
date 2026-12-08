@@ -39,6 +39,7 @@ vwt = "vwt.cli:main"
 Homepage = "https://github.com/YZz-S/vaultwarden-tools"
 Repository = "https://github.com/YZz-S/vaultwarden-tools"
 Issues = "https://github.com/YZz-S/vaultwarden-tools/issues"
+Changelog = "https://github.com/YZz-S/vaultwarden-tools/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vwt"]

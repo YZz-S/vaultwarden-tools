@@ -1,10 +1,27 @@
 # vaultwarden-tools
 
+[![CI](https://github.com/YZz-S/vaultwarden-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/YZz-S/vaultwarden-tools/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 对 **Vaultwarden / Bitwarden 客户端导出文件**做去重、对比和双向合并的命令行工具。
 
 很多人在迁移、备份或整理密码库时，会得到多个重叠的导出文件：同一个账号出现两三次、两边密码不一致、A 里有而 B 里没有。这个工具用一套可解释的匹配规则把它们对齐，生成**可直接导入 Vaultwarden/Bitwarden 的 JSON**，并给出 Markdown 报告。
 
 > 非官方工具，与 Vaultwarden / Bitwarden 项目无关联。请先备份，再对真实密码库操作。
+
+## English
+
+`vwt` deduplicates, diffs and merges **Vaultwarden / Bitwarden export files** entirely offline, writing a new JSON/CSV you can import back into the web vault, plus a Markdown report. Matching is explainable (id → content fingerprint → name/username + URI compatibility), conflicts are always recorded instead of silently dropped, secrets are masked in reports by default, and password-protected JSON exports (PBKDF2-SHA256 or Argon2id) can be decrypted locally. Unofficial and not affiliated with the Vaultwarden or Bitwarden projects — back up first.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+vwt inspect vault.json
+```
+
+Requires Python 3.10+. The full documentation below is in Chinese.
+
 
 ## 功能
 
