@@ -35,6 +35,11 @@ dev = ["pytest>=8", "cryptography>=41", "argon2-cffi>=23", "ruff>=0.6"]
 [project.scripts]
 vwt = "vwt.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/YZz-S/vaultwarden-tools"
+Repository = "https://github.com/YZz-S/vaultwarden-tools"
+Issues = "https://github.com/YZz-S/vaultwarden-tools/issues"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/vwt"]
 

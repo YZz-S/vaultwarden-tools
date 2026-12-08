@@ -6,8 +6,12 @@ build/
 dist/
 *.egg-info/
 .pytest_cache/
+.coverage
+htmlcov/
 .ruff_cache/
 .mypy_cache/
 .mimosa/
 examples/out/
+out/
+*.vwt-tmp
 .DS_Store

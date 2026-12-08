@@ -10,7 +10,7 @@ import sys
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Optional, Sequence
 
 from . import __version__, csvio
 from .crypto import decrypt_export
@@ -209,6 +209,35 @@ def _print_warnings(vaults: list[Vault]) -> None:
             print(f"警告：{vault.source}：{warning}", file=sys.stderr)
 
 
+def _atomic_write(path: Path, text: str) -> None:
+    """Write ``text`` via a temp file, with owner-only permissions.
+
+    Exports, decrypted vaults and reports contain plaintext secrets, so the
+    file must not be readable by other local users even when the umask is
+    permissive (the default 022 would produce 0644).
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = path.with_name(path.name + ".vwt-tmp")
+    fd = os.open(temp_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
+            handle.write(text)
+        os.replace(temp_path, path)
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
+
+
+def _check_report_path(path: str, inputs: Sequence[str], output: Optional[str]) -> None:
+    """Refuse a report path that would clobber an input or the output file."""
+    if path == "-":
+        return
+    resolved = Path(path).resolve()
+    for raw in [*inputs, output]:
+        if raw and Path(raw).resolve() == resolved:
+            raise VwtError(f"报告路径不能与输入/输出文件相同：{path}")
+
+
 def _write_vault(
     output: str,
     folders: list[dict],
@@ -235,26 +264,26 @@ def _write_vault(
     else:
         text = json.dumps(export_payload(items, folders), ensure_ascii=False, indent=2) + "\n"
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    temp_path = out_path.with_name(out_path.name + ".vwt-tmp")
     try:
-        temp_path.write_text(text, encoding="utf-8")
-        os.replace(temp_path, out_path)
+        _atomic_write(out_path, text)
     except OSError as exc:
         raise VwtError(f"无法写入 {output}：{exc}") from exc
-    finally:
-        if temp_path.exists():
-            temp_path.unlink()
 
 
-def _write_report(path: str, text: str) -> Optional[Path]:
+def _write_report(
+    path: str,
+    text: str,
+    *,
+    inputs: Sequence[str] = (),
+    output: Optional[str] = None,
+) -> Optional[Path]:
     if path == "-":
         print(text)
         return None
+    _check_report_path(path, list(inputs), output)
     target = Path(path)
     try:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="utf-8")
+        _atomic_write(target, text)
     except OSError as exc:
         raise VwtError(f"无法写入报告 {path}：{exc}") from exc
     return target
@@ -323,6 +352,11 @@ def cmd_dedupe(args: argparse.Namespace) -> int:
     )
     stats = result.stats
 
+    if args.report:
+        _check_report_path(
+            args.report, [args.file], None if args.dry_run else args.output
+        )
+
     if not args.dry_run:
         assert args.output is not None
         _write_vault(
@@ -339,7 +373,12 @@ def cmd_dedupe(args: argparse.Namespace) -> int:
         report_text = render_dedupe_report(
             result, vault.source, args.keep, args.show_secrets
         )
-        _write_report(args.report, report_text)
+        _write_report(
+            args.report,
+            report_text,
+            inputs=[args.file],
+            output=None if args.dry_run else args.output,
+        )
 
     if args.json:
         _json_print(
@@ -382,7 +421,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
         report_text = render_diff_report(
             result, vault_a.source, vault_b.source, args.show_secrets
         )
-        _write_report(args.report, report_text)
+        _write_report(args.report, report_text, inputs=[args.a, args.b])
 
     if args.json:
         _json_print(
@@ -459,6 +498,11 @@ def cmd_sync(args: argparse.Namespace) -> int:
         dedupe_output=not args.no_dedupe,
     )
 
+    if args.report:
+        _check_report_path(
+            args.report, [args.a, args.b], None if args.dry_run else args.output
+        )
+
     if not args.dry_run:
         assert args.output is not None
         _write_vault(
@@ -480,7 +524,12 @@ def cmd_sync(args: argparse.Namespace) -> int:
             args.prefer,
             args.show_secrets,
         )
-        _write_report(args.report, report_text)
+        _write_report(
+            args.report,
+            report_text,
+            inputs=[args.a, args.b],
+            output=None if args.dry_run else args.output,
+        )
 
     stats = result.stats
     if args.json:
@@ -553,18 +602,10 @@ def cmd_decrypt(args: argparse.Namespace) -> int:
         raise VwtError(f"{output} 是目录，无法作为输出文件")
     if output.exists() and not args.force:
         raise VwtError(f"{output} 已存在；使用 --force 覆盖")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    temp_path = output.with_name(output.name + ".vwt-tmp")
     try:
-        temp_path.write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-        os.replace(temp_path, output)
+        _atomic_write(output, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     except OSError as exc:
         raise VwtError(f"无法写入 {output}：{exc}") from exc
-    finally:
-        if temp_path.exists():
-            temp_path.unlink()
 
     if not args.quiet:
         print(f"已解密：{source} → {output}")

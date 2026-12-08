@@ -144,6 +144,8 @@ vwt decrypt vault-encrypted.json -o vault-plain.json
 - `--show-secrets` 会在报告/JSON 中输出明文敏感值，只在必要时使用。
 - 本工具不会上传任何数据，全部在本地处理；但请自行确认运行环境可信。
 - 合并/去重结果会生成新文件，不修改输入文件；写文件前会拒绝覆盖已存在文件（除非 `--force`）和覆盖输入文件。
+- 合并结果、`decrypt` 输出和报告一律以 `0600` 权限创建；`--report` 指向输入文件或输出文件时会被拒绝（避免把密码库覆盖成报告）。
+- 漏洞报告流程见 [SECURITY.md](SECURITY.md)。
 
 ## 退出码
 

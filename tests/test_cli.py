@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import json
+import os
+import stat
+
+import pytest
 
 from vwt.cli import main
 
@@ -212,3 +216,50 @@ def test_decrypt_rejects_plaintext_input(tmp_path, capsys):
     source = write_export(tmp_path / "plain.json", [login_item("A", "me", "pw")])
     assert main(["decrypt", str(source), "-o", str(tmp_path / "out.json")]) == 1
     assert "无需解密" in capsys.readouterr().err
+
+
+def test_report_path_cannot_overwrite_input(tmp_path, capsys):
+    first = write_export(tmp_path / "a.json", [login_item("Site", "me", "pw")])
+    second = write_export(tmp_path / "b.json", [login_item("Site", "me", "new")])
+    before = first.read_text(encoding="utf-8")
+
+    assert main(["diff", str(first), str(second), "--report", str(first)]) == 1
+    assert "报告路径不能与输入/输出文件相同" in capsys.readouterr().err
+    assert first.read_text(encoding="utf-8") == before
+
+
+def test_report_path_cannot_overwrite_output(tmp_path, capsys):
+    first = write_export(tmp_path / "a.json", [login_item("A", "me", "pw")])
+    second = write_export(tmp_path / "b.json", [login_item("B", "me", "pw")])
+    output = tmp_path / "merged.json"
+
+    code = main(
+        ["sync", str(first), str(second), "-o", str(output), "--report", str(output)]
+    )
+    assert code == 1
+    assert "报告路径不能与输入/输出文件相同" in capsys.readouterr().err
+    assert not output.exists()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX permission bits only")
+def test_written_files_are_owner_only(tmp_path):
+    source = write_export(tmp_path / "vault.json", [login_item("A", "me", "pw")])
+    output = tmp_path / "out.json"
+    report = tmp_path / "report.md"
+
+    code = main(["dedupe", str(source), "-o", str(output), "--report", str(report)])
+    assert code == 0
+    assert stat.S_IMODE(output.stat().st_mode) == 0o600
+    assert stat.S_IMODE(report.stat().st_mode) == 0o600
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX permission bits only")
+def test_decrypt_output_is_owner_only(tmp_path):
+    payload = export_payload([login_item("A", "me", "pw")])
+    encrypted = make_encrypted_export(payload, "pw", iterations=1000)
+    source = tmp_path / "encrypted.json"
+    source.write_text(json.dumps(encrypted), encoding="utf-8")
+    output = tmp_path / "plain.json"
+
+    assert main(["decrypt", str(source), "-o", str(output), "--password", "pw"]) == 0
+    assert stat.S_IMODE(output.stat().st_mode) == 0o600
